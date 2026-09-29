@@ -6,6 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CE1CBBBB3058947000C56A6A /* PhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1CBBBA3058947000C56A6A /* PhotoPicker.swift */; };
+		CE432F693055BA8100892D5A /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE432F683055BA8100892D5A /* Profile.swift */; };
+		CEBDDA8E305BD3DD00A56E34 /* ScreenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBDDA8D305BD3DD00A56E34 /* ScreenManager.swift */; };
+		CEBDDA90305BD7D000A56E34 /* ErrorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEBDDA8F305BD7D000A56E34 /* ErrorModel.swift */; };
+		CEC5E5943067FD36002577AF /* MoneyAccaunt.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC5E5933067FD36002577AF /* MoneyAccaunt.swift */; };
+		CEC5E5963067FD4C002577AF /* Transaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC5E5953067FD4C002577AF /* Transaction.swift */; };
+		CEC5E5983067FE16002577AF /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEC5E5973067FE16002577AF /* Card.swift */; };
+		CED760F13066CB660025DE52 /* MainTabStates.swift in Sources */ = {isa = PBXBuildFile; fileRef = CED760F03066CB660025DE52 /* MainTabStates.swift */; };
+		CEDEB982305DB11A0067B872 /* ProfileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEDEB981305DB11A0067B872 /* ProfileManager.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		CEBDC0D2305335AB00033455 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,15 +36,37 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		CEBDC0C1305335A900033455 /* tincockGlack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = tincockGlack.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		CEBDC0D1305335AB00033455 /* tincockGlackTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = tincockGlackTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		CEBDC0DB305335AB00033455 /* tincockGlackUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = tincockGlackUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CE1CBBBA3058947000C56A6A /* PhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPicker.swift; sourceTree = "<group>"; };
+		CE432F683055BA8100892D5A /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		CEBDC0C1305335A900033455 /* TincockGlack.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TincockGlack.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEBDC0D1305335AB00033455 /* TincockGlackTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TincockGlackTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEBDC0DB305335AB00033455 /* TincockGlackUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TincockGlackUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CEBDDA8D305BD3DD00A56E34 /* ScreenManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenManager.swift; sourceTree = "<group>"; };
+		CEBDDA8F305BD7D000A56E34 /* ErrorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorModel.swift; sourceTree = "<group>"; };
+		CEC5E5933067FD36002577AF /* MoneyAccaunt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneyAccaunt.swift; sourceTree = "<group>"; };
+		CEC5E5953067FD4C002577AF /* Transaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transaction.swift; sourceTree = "<group>"; };
+		CEC5E5973067FE16002577AF /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		CED760F03066CB660025DE52 /* MainTabStates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabStates.swift; sourceTree = "<group>"; };
+		CEDEB981305DB11A0067B872 /* ProfileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CE851A3330534A970055A2E0 /* Exceptions for "TincockGlack" folder in "TincockGlack" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CEBDC0C0305335A900033455 /* TincockGlack */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		CEBDC0C3305335A900033455 /* tincockGlack */ = {
+		CEBDC0C3305335A900033455 /* TincockGlack */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = tincockGlack;
+			exceptions = (
+				CE851A3330534A970055A2E0 /* Exceptions for "TincockGlack" folder in "TincockGlack" target */,
+			);
+			path = TincockGlack;
 			sourceTree = "<group>";
 		};
 		CEBDC0D4305335AB00033455 /* tincockGlackTests */ = {
@@ -72,10 +106,27 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		CE432F673055B9C100892D5A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CE432F683055BA8100892D5A /* Profile.swift */,
+				CE1CBBBA3058947000C56A6A /* PhotoPicker.swift */,
+				CEBDDA8D305BD3DD00A56E34 /* ScreenManager.swift */,
+				CEBDDA8F305BD7D000A56E34 /* ErrorModel.swift */,
+				CEDEB981305DB11A0067B872 /* ProfileManager.swift */,
+				CED760F03066CB660025DE52 /* MainTabStates.swift */,
+				CEC5E5933067FD36002577AF /* MoneyAccaunt.swift */,
+				CEC5E5953067FD4C002577AF /* Transaction.swift */,
+				CEC5E5973067FE16002577AF /* Card.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		CEBDC0B8305335A900033455 = {
 			isa = PBXGroup;
 			children = (
-				CEBDC0C3305335A900033455 /* tincockGlack */,
+				CEBDC0C3305335A900033455 /* TincockGlack */,
+				CE432F673055B9C100892D5A /* Models */,
 				CEBDC0D4305335AB00033455 /* tincockGlackTests */,
 				CEBDC0DE305335AB00033455 /* tincockGlackUITests */,
 				CEBDC0C2305335A900033455 /* Products */,
@@ -85,9 +136,9 @@
 		CEBDC0C2305335A900033455 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CEBDC0C1305335A900033455 /* tincockGlack.app */,
-				CEBDC0D1305335AB00033455 /* tincockGlackTests.xctest */,
-				CEBDC0DB305335AB00033455 /* tincockGlackUITests.xctest */,
+				CEBDC0C1305335A900033455 /* TincockGlack.app */,
+				CEBDC0D1305335AB00033455 /* TincockGlackTests.xctest */,
+				CEBDC0DB305335AB00033455 /* TincockGlackUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,9 +146,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CEBDC0C0305335A900033455 /* tincockGlack */ = {
+		CEBDC0C0305335A900033455 /* TincockGlack */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CEBDC0E5305335AB00033455 /* Build configuration list for PBXNativeTarget "tincockGlack" */;
+			buildConfigurationList = CEBDC0E5305335AB00033455 /* Build configuration list for PBXNativeTarget "TincockGlack" */;
 			buildPhases = (
 				CEBDC0BD305335A900033455 /* Sources */,
 				CEBDC0BE305335A900033455 /* Frameworks */,
@@ -108,18 +159,18 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				CEBDC0C3305335A900033455 /* tincockGlack */,
+				CEBDC0C3305335A900033455 /* TincockGlack */,
 			);
-			name = tincockGlack;
+			name = TincockGlack;
 			packageProductDependencies = (
 			);
 			productName = tincockGlack;
-			productReference = CEBDC0C1305335A900033455 /* tincockGlack.app */;
+			productReference = CEBDC0C1305335A900033455 /* TincockGlack.app */;
 			productType = "com.apple.product-type.application";
 		};
-		CEBDC0D0305335AB00033455 /* tincockGlackTests */ = {
+		CEBDC0D0305335AB00033455 /* TincockGlackTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CEBDC0E8305335AB00033455 /* Build configuration list for PBXNativeTarget "tincockGlackTests" */;
+			buildConfigurationList = CEBDC0E8305335AB00033455 /* Build configuration list for PBXNativeTarget "TincockGlackTests" */;
 			buildPhases = (
 				CEBDC0CD305335AB00033455 /* Sources */,
 				CEBDC0CE305335AB00033455 /* Frameworks */,
@@ -133,16 +184,16 @@
 			fileSystemSynchronizedGroups = (
 				CEBDC0D4305335AB00033455 /* tincockGlackTests */,
 			);
-			name = tincockGlackTests;
+			name = TincockGlackTests;
 			packageProductDependencies = (
 			);
 			productName = tincockGlackTests;
-			productReference = CEBDC0D1305335AB00033455 /* tincockGlackTests.xctest */;
+			productReference = CEBDC0D1305335AB00033455 /* TincockGlackTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		CEBDC0DA305335AB00033455 /* tincockGlackUITests */ = {
+		CEBDC0DA305335AB00033455 /* TincockGlackUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CEBDC0EB305335AB00033455 /* Build configuration list for PBXNativeTarget "tincockGlackUITests" */;
+			buildConfigurationList = CEBDC0EB305335AB00033455 /* Build configuration list for PBXNativeTarget "TincockGlackUITests" */;
 			buildPhases = (
 				CEBDC0D7305335AB00033455 /* Sources */,
 				CEBDC0D8305335AB00033455 /* Frameworks */,
@@ -156,11 +207,11 @@
 			fileSystemSynchronizedGroups = (
 				CEBDC0DE305335AB00033455 /* tincockGlackUITests */,
 			);
-			name = tincockGlackUITests;
+			name = TincockGlackUITests;
 			packageProductDependencies = (
 			);
 			productName = tincockGlackUITests;
-			productReference = CEBDC0DB305335AB00033455 /* tincockGlackUITests.xctest */;
+			productReference = CEBDC0DB305335AB00033455 /* TincockGlackUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -186,7 +237,7 @@
 					};
 				};
 			};
-			buildConfigurationList = CEBDC0BC305335A900033455 /* Build configuration list for PBXProject "tincockGlack" */;
+			buildConfigurationList = CEBDC0BC305335A900033455 /* Build configuration list for PBXProject "TincockGlack" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -200,9 +251,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CEBDC0C0305335A900033455 /* tincockGlack */,
-				CEBDC0D0305335AB00033455 /* tincockGlackTests */,
-				CEBDC0DA305335AB00033455 /* tincockGlackUITests */,
+				CEBDC0C0305335A900033455 /* TincockGlack */,
+				CEBDC0D0305335AB00033455 /* TincockGlackTests */,
+				CEBDC0DA305335AB00033455 /* TincockGlackUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -236,6 +287,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CEBDDA90305BD7D000A56E34 /* ErrorModel.swift in Sources */,
+				CEC5E5943067FD36002577AF /* MoneyAccaunt.swift in Sources */,
+				CEC5E5963067FD4C002577AF /* Transaction.swift in Sources */,
+				CEBDDA8E305BD3DD00A56E34 /* ScreenManager.swift in Sources */,
+				CEC5E5983067FE16002577AF /* Card.swift in Sources */,
+				CE432F693055BA8100892D5A /* Profile.swift in Sources */,
+				CE1CBBBB3058947000C56A6A /* PhotoPicker.swift in Sources */,
+				CED760F13066CB660025DE52 /* MainTabStates.swift in Sources */,
+				CEDEB982305DB11A0067B872 /* ProfileManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -258,12 +318,12 @@
 /* Begin PBXTargetDependency section */
 		CEBDC0D3305335AB00033455 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = CEBDC0C0305335A900033455 /* tincockGlack */;
+			target = CEBDC0C0305335A900033455 /* TincockGlack */;
 			targetProxy = CEBDC0D2305335AB00033455 /* PBXContainerItemProxy */;
 		};
 		CEBDC0DD305335AB00033455 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = CEBDC0C0305335A900033455 /* tincockGlack */;
+			target = CEBDC0C0305335A900033455 /* TincockGlack */;
 			targetProxy = CEBDC0DC305335AB00033455 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -399,9 +459,12 @@
 				DEVELOPMENT_TEAM = SPDK6K37L2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = tincockGlack/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TincockGlack;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -428,9 +491,12 @@
 				DEVELOPMENT_TEAM = SPDK6K37L2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = tincockGlack/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = TincockGlack;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = "Launch Screen.storyboard";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -461,7 +527,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tincockGlack.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tincockGlack";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TincockGlack.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TincockGlack";
 			};
 			name = Debug;
 		};
@@ -480,7 +546,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/tincockGlack.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/tincockGlack";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TincockGlack.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/TincockGlack";
 			};
 			name = Release;
 		};
@@ -521,7 +587,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		CEBDC0BC305335A900033455 /* Build configuration list for PBXProject "tincockGlack" */ = {
+		CEBDC0BC305335A900033455 /* Build configuration list for PBXProject "TincockGlack" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CEBDC0E3305335AB00033455 /* Debug */,
@@ -530,7 +596,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CEBDC0E5305335AB00033455 /* Build configuration list for PBXNativeTarget "tincockGlack" */ = {
+		CEBDC0E5305335AB00033455 /* Build configuration list for PBXNativeTarget "TincockGlack" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CEBDC0E6305335AB00033455 /* Debug */,
@@ -539,7 +605,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CEBDC0E8305335AB00033455 /* Build configuration list for PBXNativeTarget "tincockGlackTests" */ = {
+		CEBDC0E8305335AB00033455 /* Build configuration list for PBXNativeTarget "TincockGlackTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CEBDC0E9305335AB00033455 /* Debug */,
@@ -548,7 +614,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CEBDC0EB305335AB00033455 /* Build configuration list for PBXNativeTarget "tincockGlackUITests" */ = {
+		CEBDC0EB305335AB00033455 /* Build configuration list for PBXNativeTarget "TincockGlackUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CEBDC0EC305335AB00033455 /* Debug */,
