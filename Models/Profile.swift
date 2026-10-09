@@ -54,6 +54,24 @@ class Profile {
                 .shadow(radius: 4)
         }
     }
+    
+    func orderAMoneyAccaunt(cash: Decimal, currency: Currency, card: Bool, name: String) {
+        if card {
+            let firstPart = "2222"
+            let secondPart = Card.computedDetails(Int.random(in: 0...9999), .number)
+            let thirdPart = Card.computedDetails(Int.random(in: 0...9999), .number)
+            let fourPart = Card.computedDetails(Int.random(in: 0...9999), .number)
+            let endDateM = Card.computedDetails((Int.random(in: 1...12)), .endDate)
+            let endDateY = "\(Int.random(in: 26...36))"
+            let cvc = Card.computedDetails(Int.random(in: 0...999), .cvc)
+            let number = "\(firstPart) \(secondPart) \(thirdPart) \(fourPart)"
+            let endDate = "\(endDateM)/\(endDateY)"
+            self.moneyAccaunts.append(MoneyAccaunt(cash: cash, currency: currency, card: Card(number: number, endDate: endDate, cvc: cvc) ,name: name))
+            
+        } else{
+            self.moneyAccaunts.append(MoneyAccaunt(cash: cash, currency: currency, name: name))
+        }
+    }
 }
 
 

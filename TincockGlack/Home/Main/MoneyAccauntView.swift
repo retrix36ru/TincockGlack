@@ -9,11 +9,12 @@ import SwiftUI
 
 struct MoneyAccauntView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @State private var isPresentedSheetCardView = false
     var moneyAccaunts: [MoneyAccaunt]
     var body: some View {
         ForEach(moneyAccaunts){ moneyAccaunt in
-            Button{
-                print()
+            NavigationLink{
+                MoneyAccauntDetailsView(moneyAccaunt: moneyAccaunt)
             } label: {
                 HStack(alignment: .top){
                     if let _ = moneyAccaunt.card {
@@ -30,7 +31,7 @@ struct MoneyAccauntView: View {
                     VStack(alignment: .leading){
                         HStack{
                             Text("\(moneyAccaunt.cash)")
-                            Text(currencySymbol(for: moneyAccaunt.currency))
+                            Text(moneyAccaunt.currency.currencySymbol())
                                 
                         }
                         .bold()
@@ -38,18 +39,25 @@ struct MoneyAccauntView: View {
                         Text("\(moneyAccaunt.name)")
                             .font(Font.custom("Neue Haas Unica W1G", size: 17))
                         if let card = moneyAccaunt.card {
-                            ZStack(alignment: .trailing){
-                                Image(systemName: "creditcard.fill")
-                                    .resizable()
-                                    .frame(width: 50, height: 40)
-                                    .background{
-                                        RoundedRectangle(cornerRadius: 6)
-                                            .fill(.gray)
-                                    }
-                                Text(card.number[card.number.index(card.number.startIndex, offsetBy: 14)...card.number.index(card.number.startIndex, offsetBy: 18)])
-                                    .foregroundStyle(colorScheme == .light ? .white : .black)
-                                    .font(Font.custom("Neue Haas Unica W1G", size: 9))
-                                    .frame(alignment: .bottom)
+                            Button{
+                                isPresentedSheetCardView.toggle()
+                            } label: {
+                                ZStack(alignment: .trailing){
+                                    Image(systemName: "creditcard.fill")
+                                        .resizable()
+                                        .frame(width: 50, height: 40)
+                                        .background{
+                                            RoundedRectangle(cornerRadius: 6)
+                                                .fill(.gray)
+                                        }
+                                    Text(String(card.number.suffix(4)))
+                                        .foregroundStyle(colorScheme == .light ? .white : .black)
+                                        .font(Font.custom("Neue Haas Unica W1G", size: 9))
+                                        .frame(alignment: .bottom)
+                                }
+                            }
+                            .sheet(isPresented: $isPresentedSheetCardView) {
+                                CardView(moneyAccaunt: moneyAccaunt)
                             }
                         }
                         Spacer()
@@ -64,20 +72,11 @@ struct MoneyAccauntView: View {
                 }
                 .shadow(color: .black.opacity(0.15), radius: 12 , x: 0, y: 0)
             }
-
+    
             
         }
-
         
-    }
         
-    private func currencySymbol(for currency: Currency) -> String {
-        switch currency {
-        case .rub: return "₽"
-        case .usd: return "$"
-        case .uah: return "₴"
-        case .eur: return "€"
-        }
     }
        
 }
