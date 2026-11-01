@@ -9,11 +9,10 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var tabState: MainTabStates = .main
-    @State var nowProfile: Profile
     var body: some View {
         TabView(selection: $tabState) {
             Tab("Главная", systemImage: "t.circle", value: .main){
-                MainView(nowProfile: nowProfile)
+                MainView()
             }
             Tab("Платежи", systemImage: "circle.circle.fill", value: .payment){
                 PaymentsView()
@@ -26,5 +25,7 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(nowProfile: Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [], transactions: []))
+    @Previewable @State var nowProfile = Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [MoneyAccaunt.makeDebitAcc(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"),MoneyAccaunt.makeAccumAcc(cash: 340, currency: .rub, name: "Kopim", goal: 1000)], transactions: [])
+    HomeView()
+        .environment(nowProfile)
 }

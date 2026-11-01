@@ -101,6 +101,11 @@ struct LoginView: View {
                 RoundedRectangle(cornerRadius: 8)
                     .fill(.lsBackgroundcolor)
             }
+            Spacer()
+            Button("Зарегистрироваться"){
+                screenManager.screenState = .registration
+            }
+            .frame(maxWidth: .infinity, alignment: .center)
         }
         .frame(width: 300)
         Spacer()

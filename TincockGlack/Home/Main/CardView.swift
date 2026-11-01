@@ -95,5 +95,5 @@ struct CardView: View {
 }
 
 #Preview {
-    CardView(moneyAccaunt: MoneyAccaunt(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"))
+    CardView(moneyAccaunt: MoneyAccaunt.makeDebitAcc(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"))
 }

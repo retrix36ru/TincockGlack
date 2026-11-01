@@ -9,9 +9,10 @@ import SwiftUI
 
 struct MainView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(Profile.self) var nowProfile
     @State private var searchText: String = ""
     @State private var isPresentedSheetRealseCardView = false
-    @State var nowProfile: Profile
+    @State private var isPresentedSheetRealseCapitalView = false
     private let cornerRadiusServiceItems: CGFloat = 20
     var body: some View {
         NavigationStack{
@@ -115,13 +116,13 @@ struct MainView: View {
                     }
                     .shadow(color: .black.opacity(0.15), radius: 12 , x: 0, y: 0)
                     HStack{
-                        QuickActionsButtonView(title: "Перевести по телефону", imageName: "arrowshape.turn.up.forward")
+                        QuickActionsButtonView(destinationView: TransferCatalogView() ,title: "Перевести по телефону", imageName: "arrowshape.turn.up.forward")
                         Spacer()
-                        QuickActionsButtonView(title: "Пополнить Black", imageName: "plus")
+                        QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Пополнить Black", imageName: "plus")
                         Spacer()
-                        QuickActionsButtonView(title: "Сканировать QR-код", imageName: "qrcode.viewfinder")
+                        QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Сканировать QR-код", imageName: "qrcode.viewfinder")
                         Spacer()
-                        QuickActionsButtonView(title: "Опланить айфоном", imageName: "wifi")
+                        QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Опланить айфоном", imageName: "wifi")
                     }
                     MoneyAccauntView(moneyAccaunts: nowProfile.moneyAccaunts)
                         .padding(.top, 8)
@@ -187,7 +188,7 @@ struct MainView: View {
                         }
                         VStack{
                             Button{
-                                
+                                isPresentedSheetRealseCapitalView.toggle()
                             } label: {
                                 VStack(alignment: .leading, spacing: 0){
                                     Text("Копить")
@@ -204,6 +205,9 @@ struct MainView: View {
                                 }
                             }
                             .frame(width: 180, height: 140)
+                            .sheet(isPresented: $isPresentedSheetRealseCapitalView, content: {
+                                ReleaseCapitalView(nowProfile: nowProfile)
+                            })
                             .background{
                                 RoundedRectangle(cornerRadius: cornerRadiusServiceItems)
                                     .fill(colorScheme == .light ? Color(red: 0.965, green: 0.969, blue: 0.976) : Color("ServiceItemColor"))
@@ -251,5 +255,7 @@ struct MainView: View {
 }
 
 #Preview {
-    MainView(nowProfile: Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [MoneyAccaunt(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"),MoneyAccaunt(cash: 340, currency: .rub, name: "Kopim")], transactions: []))
+    @Previewable @State var nowProfile = Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [MoneyAccaunt.makeDebitAcc(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"),MoneyAccaunt.makeAccumAcc(cash: 340, currency: .rub, name: "Kopim", goal: 1000)], transactions: [])
+    MainView()
+        .environment(nowProfile)
 }

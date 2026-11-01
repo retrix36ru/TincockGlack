@@ -7,13 +7,14 @@
 
 import SwiftUI
 
-struct QuickActionsButtonView: View {
+struct QuickActionsButtonView<Content: View>: View {
     @Environment(\.colorScheme) var colorScheme
+    var destinationView: Content
     var title: String
     var imageName: String
     var body: some View {
-        Button{
-            
+        NavigationLink{
+            destinationView
         } label: {
             VStack{
                 Image(systemName: imageName)
@@ -32,5 +33,5 @@ struct QuickActionsButtonView: View {
 }
 
 #Preview {
-    QuickActionsButtonView(title: "Перевести по телефону", imageName: "microphone")
+    QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Перевести по телефону", imageName: "microphone")
 }

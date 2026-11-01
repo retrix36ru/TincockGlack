@@ -24,20 +24,70 @@ enum Currency: String, Codable , Identifiable, CaseIterable{
         case .eur: return "€"
         }
     }
+    
+    func toRub(cash: Decimal) -> Decimal {
+        switch self {
+        case .rub: return cash
+        case .usd: return cash * 80.55
+        case .uah: return cash * 1.76
+        case .eur: return cash * 89.81
+        }
+    }
+    
+    func toUsd(cash: Decimal) -> Decimal {
+        switch self {
+        case .rub: return cash
+        case .usd: return cash * 80.55
+        case .uah: return cash * 1.76
+        case .eur: return cash * 89.81
+        }
+    }
+    
+    func toUah(cash: Decimal) -> Decimal {
+        switch self {
+        case .rub: return cash
+        case .usd: return cash * 80.55
+        case .uah: return cash * 1.76
+        case .eur: return cash * 89.81
+        }
+    }
+    
+    func toEur(cash: Decimal) -> Decimal {
+        switch self {
+        case .rub: return cash
+        case .usd: return cash * 80.55
+        case .uah: return cash * 1.76
+        case .eur: return cash * 89.81
+        }
+    }
 }
 
 @Model
 class MoneyAccaunt{
     var cash: Decimal
+    var goal: Decimal?
     var currency: Currency
     var card: Card?
     var name: String
     var id = UUID()
     
-    init(cash: Decimal, currency: Currency, card: Card? = nil, name: String) {
+    private init(cash: Decimal, currency: Currency, card: Card? = nil, name: String, goal: Decimal? = nil) {
         self.cash = cash
         self.currency = currency
         self.card = card
         self.name = name
+        self.goal = goal
+    }
+    
+    public static func makeDebitAcc(cash: Decimal, currency: Currency, card: Card, name: String) -> MoneyAccaunt {
+        return MoneyAccaunt(cash: cash, currency: currency,card: card ,name: name)
+    }
+    public static func makeAccumAcc(cash: Decimal, currency: Currency, name: String, goal: Decimal) -> MoneyAccaunt {
+        return MoneyAccaunt(cash: cash, currency: currency,name: name, goal: goal)
+    }
+    
+    public static func transferMonneys(cash: Decimal, monneyAccauntSource: MoneyAccaunt, monneyAccauntDestination: MoneyAccaunt) {
+        monneyAccauntSource.cash -= cash
+        monneyAccauntDestination.cash += cash
     }
 }

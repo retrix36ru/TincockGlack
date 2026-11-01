@@ -23,11 +23,28 @@ struct MoneyAccauntView: View {
                             .foregroundStyle(.blue)
                             .frame(width: 45, height: 25)
                     } else {
-                        Image(systemName: "bahtsign.bank.building.fill")
-                            .resizable()
-                            .foregroundStyle(.blue)
-                            .frame(width: 46, height: 46)
+                        if let goalDecimal = moneyAccaunt.goal{
+                            let cashDouble = NSDecimalNumber(decimal: moneyAccaunt.cash).doubleValue
+                            let goalDouble = NSDecimalNumber(decimal: goalDecimal).doubleValue
+                            let fraquency =  cashDouble / goalDouble
+                            ZStack{
+                                Circle()
+                                    .stroke(.gray.opacity(0.2), lineWidth: 5)
+                                Circle()
+                                    .trim(from: 0.0, to: fraquency)
+                                    .stroke(
+                                        .blue, style: StrokeStyle(lineWidth: 5, lineCap: .round)
+                                    )
+                                Image(systemName: "figure.indoor.soccer")
+                                    .foregroundStyle(.blue)
+                                    .rotationEffect(.degrees(90))
+                            }
+                            .frame(width: 50, height: 50)
+                            .rotationEffect(.degrees(-90))
+                        }
                     }
+                    Spacer()
+                        .frame(width: 18)
                     VStack(alignment: .leading){
                         HStack{
                             Text("\(moneyAccaunt.cash)")
@@ -82,5 +99,5 @@ struct MoneyAccauntView: View {
 }
 
 #Preview {
-    MoneyAccauntView(moneyAccaunts: [MoneyAccaunt(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black")])
+    MoneyAccauntView(moneyAccaunts: [MoneyAccaunt.makeAccumAcc(cash: 150, currency: .rub ,name: "Black", goal: 200)])
 }

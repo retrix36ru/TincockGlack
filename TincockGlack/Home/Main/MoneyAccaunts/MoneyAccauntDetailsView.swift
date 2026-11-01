@@ -27,7 +27,7 @@ struct MoneyAccauntDetailsView: View {
         ZStack{
             MoneyAccauntDetailsBackgroundView(moneyAccaunt: moneyAccaunt)
             VStack{
-                VStack{
+                VStack(alignment: .leading){
                     Text(moneyAccaunt.name)
                         .font(Font.custom("Neue Haas Unica W1G", size: 25))
                         .fontWeight(.bold)
@@ -56,7 +56,8 @@ struct MoneyAccauntDetailsView: View {
                     
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-
+                Spacer()
+                    .frame(height: 38)
                 HStack(alignment: .center, spacing: 64){
                     Button{
                         
@@ -87,7 +88,7 @@ struct MoneyAccauntDetailsView: View {
                 
                 .background{
                     RoundedRectangle(cornerRadius: 31)
-                        .fill(.white)
+                        .fill(Color(.serviceItem))
                 }
                 .shadow(color: .black.opacity(0.15), radius: 12 , x: 0, y: 0)
                 HStack{
@@ -165,5 +166,5 @@ struct MoneyAccauntDetailsView: View {
 }
 
 #Preview {
-    MoneyAccauntDetailsView(moneyAccaunt: MoneyAccaunt(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"))
+    MoneyAccauntDetailsView(moneyAccaunt: MoneyAccaunt.makeDebitAcc(cash: 0, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"))
 }

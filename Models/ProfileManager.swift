@@ -46,7 +46,7 @@ class ProfileManager {
     }
     
     func addAcc(nickname: String, password: String, avatar: Data, sex: Gender) -> Profile?{
-        let newAcc = Profile(nickName: "ОлегПро", password: "12345", avatar: avatar, sex: .male, moneyAccaunts: [], transactions: [])
+        let newAcc = Profile(nickName: nickname, password: password, avatar: avatar, sex: .male, moneyAccaunts: [], transactions: [])
         modelContext.insert(newAcc)
         do {
             try modelContext.save()

@@ -38,7 +38,7 @@ struct ReleaseCardView: View {
                     }
                 }
                 Button{
-                    nowProfile.orderAMoneyAccaunt(cash: 0, currency: selectedCurr, card: true, name: name)
+                    nowProfile.orderAMoneyAccaunt(cash: 1000, currency: selectedCurr, card: true, name: name)
                     dismiss()
                 } label:{
                     Text("Продолжить")
@@ -59,5 +59,5 @@ struct ReleaseCardView: View {
 }
 
 #Preview {
-    ReleaseCardView(nowProfile: Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [MoneyAccaunt(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"),MoneyAccaunt(cash: 340, currency: .rub, name: "Kopim")], transactions: []))
+    ReleaseCardView(nowProfile: Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [MoneyAccaunt.makeDebitAcc(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"),MoneyAccaunt.makeAccumAcc(cash: 340, currency: .rub, name: "Kopim", goal: 1500)], transactions: []))
 }

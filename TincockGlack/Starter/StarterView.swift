@@ -31,7 +31,8 @@ struct StarterView: View {
             case .registration:
                 RegisterView(screenManager: $screenManager, nowProfile: $nowProfile)
             case .home:
-                HomeView(nowProfile: nowProfile!)
+                HomeView()
+                    .environment(nowProfile!)
             }
         }.task {
             try? await Task.sleep(for: .seconds(5))
