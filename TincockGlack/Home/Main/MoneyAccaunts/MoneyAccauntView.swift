@@ -12,9 +12,12 @@ struct MoneyAccauntView: View {
     @State private var isPresentedSheetCardView = false
     var moneyAccaunts: [MoneyAccaunt]
     var body: some View {
-        ForEach(moneyAccaunts){ moneyAccaunt in
+        ForEach(
+            Array(moneyAccaunts.enumerated()),
+            id: \.element
+        ) { index,moneyAccaunt in
             NavigationLink{
-                MoneyAccauntDetailsView(moneyAccaunt: moneyAccaunt)
+                MoneyAccauntDetailsView(moneyAccaunt: moneyAccaunt, index: index)
             } label: {
                 HStack(alignment: .top){
                     if let _ = moneyAccaunt.card {

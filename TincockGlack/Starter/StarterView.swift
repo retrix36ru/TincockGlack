@@ -35,7 +35,7 @@ struct StarterView: View {
                     .environment(nowProfile!)
             }
         }.task {
-            try? await Task.sleep(for: .seconds(5))
+            try? await Task.sleep(for: .seconds(2))
             if checkAccs(){
                 screenManager.screenState = .registration
             } else{

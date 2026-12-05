@@ -43,7 +43,6 @@ struct TransferCatalogSheetsView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 
             }
-            .navigationTitle("Кому перевести?")
             .foregroundStyle(Color(.standart))
             Spacer()
         }

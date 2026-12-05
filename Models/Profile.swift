@@ -72,6 +72,35 @@ class Profile {
             self.moneyAccaunts.append(MoneyAccaunt.makeAccumAcc(cash: cash, currency: currency, name: name, goal: goal!))
         }
     }
+    
+    
+    
+    func destructorAMoneyAccaunt(destruct: MoneyAccaunt, index: Int) {
+        moneyAccaunts.remove(at: index)
+        let isThereMonAccAnymore = moneyAccaunts.count > 0
+        if isThereMonAccAnymore{ //ДВА РАЗА ПОВТОРЯЕТСЯ ЕСЛИ ЕЩЕ РАЗ ПОХОЖЕЕ ТО Я СОСАЛ
+            for otherMonAcc in moneyAccaunts {
+                if otherMonAcc.currency == destruct.currency {
+                    otherMonAcc.cash += destruct.cash
+                    destruct.cash = 0
+                    return
+                }
+            }
+            let firstMonAcc = moneyAccaunts[0]
+            switch firstMonAcc.currency {
+            case .rub:
+                firstMonAcc.cash += destruct.currency.toRub(cash: destruct.cash)
+            case .eur:
+                firstMonAcc.cash += destruct.currency.toEur(cash: destruct.cash)
+            case .uah:
+                firstMonAcc.cash += destruct.currency.toUah(cash: destruct.cash)
+            case .usd:
+                firstMonAcc.cash += destruct.currency.toUsd(cash: destruct.cash)
+            }
+            
+        }
+        
+    }
 }
 
 

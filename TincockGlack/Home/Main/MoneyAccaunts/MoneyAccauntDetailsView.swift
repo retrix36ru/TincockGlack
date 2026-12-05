@@ -20,9 +20,11 @@ extension UINavigationController: UIGestureRecognizerDelegate {
 
 
 struct MoneyAccauntDetailsView: View {
+    @Environment(Profile.self) private var nowProfile
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     var moneyAccaunt: MoneyAccaunt
+    let index: Int
     var body: some View {
         ZStack{
             MoneyAccauntDetailsBackgroundView(moneyAccaunt: moneyAccaunt)
@@ -145,6 +147,17 @@ struct MoneyAccauntDetailsView: View {
                 }
                 .shadow(color: .black.opacity(0.15), radius: 12 , x: 0, y: 0)
                 Spacer()
+                Button(role: .destructive){
+                    nowProfile.destructorAMoneyAccaunt(destruct: moneyAccaunt, index: index)
+                    dismiss()
+                } label: {
+                    Text("Закрыть счёт")
+                }
+                .frame(maxWidth: .infinity, maxHeight: 52)
+                .background{
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color(.releaseCard))
+                }
             }
             .padding(.horizontal, 18)
         }
@@ -166,5 +179,7 @@ struct MoneyAccauntDetailsView: View {
 }
 
 #Preview {
-    MoneyAccauntDetailsView(moneyAccaunt: MoneyAccaunt.makeDebitAcc(cash: 0, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"))
+    @Previewable @State var nowProfile = Profile(nickName: "ОлегПро", password: "12345", avatar: UIImage(resource: .avatarForSD).pngData()!, sex: .male, moneyAccaunts: [MoneyAccaunt.makeDebitAcc(cash: 100, currency: .rub, card: Card(number: "2222 2222 2222 2222", endDate: "10/45", cvc: "323") ,name: "Black"),MoneyAccaunt.makeAccumAcc(cash: 340, currency: .rub, name: "Kopim", goal: 1000)], transactions: [])
+    MoneyAccauntDetailsView(moneyAccaunt: nowProfile.moneyAccaunts[0], index: 0)
+        .environment(nowProfile)
 }

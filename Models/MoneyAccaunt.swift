@@ -79,6 +79,10 @@ class MoneyAccaunt{
         self.goal = goal
     }
     
+    deinit {
+        print("Счёт закрыт")
+    }
+    
     public static func makeDebitAcc(cash: Decimal, currency: Currency, card: Card, name: String) -> MoneyAccaunt {
         return MoneyAccaunt(cash: cash, currency: currency,card: card ,name: name)
     }
@@ -88,6 +92,19 @@ class MoneyAccaunt{
     
     public static func transferMonneys(cash: Decimal, monneyAccauntSource: MoneyAccaunt, monneyAccauntDestination: MoneyAccaunt) {
         monneyAccauntSource.cash -= cash
-        monneyAccauntDestination.cash += cash
+        if monneyAccauntSource.currency == monneyAccauntDestination.currency{
+            monneyAccauntDestination.cash += cash
+        } else{
+            switch monneyAccauntDestination.currency{
+            case .rub:
+                monneyAccauntDestination.cash += monneyAccauntSource.currency.toRub(cash: cash)
+            case .usd:
+                monneyAccauntDestination.cash += monneyAccauntSource.currency.toUsd(cash: cash)
+            case .uah:
+                monneyAccauntDestination.cash += monneyAccauntSource.currency.toUah(cash: cash)
+            case .eur:
+                monneyAccauntDestination.cash += monneyAccauntSource.currency.toEur(cash: cash)
+            }
+        }
     }
 }

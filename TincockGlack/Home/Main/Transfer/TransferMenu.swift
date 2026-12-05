@@ -22,15 +22,16 @@ struct TransferMenu: View {
     @State private var changeNick = false
     @State private var showError = false
     @State private var showEnterAmount = false
+    @State private var isThereSameCurr = false
     @State private var errorModel = ErrorModel(name: "Error", error: "default error")
     @State var profileOfTranseferring: Profile
-    @State var nowMonneyAccauntOfByTranseferring : MoneyAccaunt
+    @State var monAccByTrans : MoneyAccaunt
  
     var type: TypeTransfer
     
     init(nowMonneyAccauntOfByTranseferring: MoneyAccaunt,profileOfTranseferring: Profile, type: TypeTransfer) {
         _profileOfTranseferring = State(initialValue: profileOfTranseferring)
-        _nowMonneyAccauntOfByTranseferring = State(initialValue: nowMonneyAccauntOfByTranseferring)
+        _monAccByTrans = State(initialValue: nowMonneyAccauntOfByTranseferring)
         self.type = type
     }
     
@@ -52,7 +53,7 @@ struct TransferMenu: View {
                             .bold()
                     }
                     .onAppear(perform: {
-                        nowMonneyAccauntOfByTranseferring = moneyAccauntOfOwner
+                        monAccByTrans = moneyAccauntOfOwner
                     })
                     .padding(.leading, 18)
                     .frame(maxWidth: .infinity, maxHeight: 98, alignment: .leading )
@@ -101,6 +102,21 @@ struct TransferMenu: View {
                         self.profileOfTranseferring = anotherAcc
                         self.changeNick.toggle()
                     }
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarLeading) {
+                            Button("Закрыть"){
+                                changeNick.toggle()
+                            }
+                        }
+                        
+                        ToolbarItem(placement: .principal) {
+                            Text("Кому перевести")
+                                .font(.system(size: 18))
+                                .bold()
+                            
+                        }
+                    }
                 }
             })
             .frame(maxWidth: .infinity, maxHeight: 52, alignment: .leading)
@@ -117,12 +133,12 @@ struct TransferMenu: View {
             Button {
                 showEnterAmount.toggle()
             } label: {
-                Text(ammountOfMonneys == "" ? "Сумма от 0.1 \(nowMonneyAccauntOfByTranseferring.currency.currencySymbol()) и до 1 000 000 \(nowMonneyAccauntOfByTranseferring.currency.currencySymbol())" : "\(ammountOfMonneys)")
+                Text(ammountOfMonneys == "" ? "Сумма от 0.1 \(monAccByTrans.currency.currencySymbol()) и до 1 000 000 \(monAccByTrans.currency.currencySymbol())" : "\(ammountOfMonneys)")
                     .foregroundStyle(ammountOfMonneys == "" ? .gray : .black)
             }
             .fullScreenCover(isPresented: $showEnterAmount, content: {
                 NavigationStack{
-                    EnterAmountView(ammountOfMonneys: $ammountOfMonneys, ammountOfMonneysForCoverView: $ammountOfMonneysForCoverView , currency: nowMonneyAccauntOfByTranseferring.currency)
+                    EnterAmountView(ammountOfMonneys: $ammountOfMonneys, ammountOfMonneysForCoverView: $ammountOfMonneysForCoverView , currency: monAccByTrans.currency)
                         .navigationBarTitleDisplayMode(.inline)
                         .toolbar{
                             ToolbarItem(placement: .topBarLeading) {
@@ -134,10 +150,10 @@ struct TransferMenu: View {
                             
                             ToolbarItem(placement: .principal) {
                                 VStack(spacing: 2){
-                                    Text("\(nowMonneyAccauntOfByTranseferring.name)")
+                                    Text("\(monAccByTrans.name)")
                                         .font(.system(size: 12))
                                         .bold()
-                                    Text("\(nowMonneyAccauntOfByTranseferring.cash) \(nowMonneyAccauntOfByTranseferring.currency.currencySymbol())")
+                                    Text("\(monAccByTrans.cash) \(monAccByTrans.currency.currencySymbol())")
                                 }
                             }
                             
@@ -163,9 +179,21 @@ struct TransferMenu: View {
             Button("Продолжить"){
                 if (Decimal(string: ammountOfMonneys)! >= 0.1 && Decimal(string: ammountOfMonneys)! <= 1000000){
                     for moneyAccOfTransferring in profileOfTranseferring.moneyAccaunts {
-                        if moneyAccOfTransferring.currency == nowMonneyAccauntOfByTranseferring.currency {
-                            MoneyAccaunt.transferMonneys(cash: Decimal(string: ammountOfMonneys)!, monneyAccauntSource: nowMonneyAccauntOfByTranseferring, monneyAccauntDestination: moneyAccOfTransferring)
+                        if moneyAccOfTransferring.currency == monAccByTrans.currency {
+                            MoneyAccaunt.transferMonneys(cash: Decimal(string: ammountOfMonneys)!, monneyAccauntSource: monAccByTrans, monneyAccauntDestination: moneyAccOfTransferring)
+                            isThereSameCurr = true
                             break
+                        }
+                    }
+                    if !isThereSameCurr{
+                        let isThereMonAccAnymore = profileOfTranseferring.moneyAccaunts.count > 0
+                        if isThereMonAccAnymore{
+                            let firstMonAcc = profileOfTranseferring.moneyAccaunts[0]
+                            MoneyAccaunt.transferMonneys(cash: Decimal(string: ammountOfMonneys)!, monneyAccauntSource: monAccByTrans, monneyAccauntDestination: firstMonAcc)
+                        } else {
+                            errorModel.name = "Перевод невозможен"
+                            errorModel.error = "У данного пользователя нету никаких счетов"
+                            showError.toggle()
                         }
                     }
                 } else {

@@ -26,23 +26,24 @@ struct TransferCatalogView: View {
             }
             Spacer()
                 .frame(height: 16)
-            ForEach(accaunts){ accaunt in
-                NavigationLink {
-                    TransferMenu(nowMonneyAccauntOfByTranseferring: nowProfile.moneyAccaunts[0] ,profileOfTranseferring: accaunt, type: .byName)
-                } label: {
-                    HStack{
-                        accaunt.avatarImage(colorScheme: colorScheme)
-                            .frame(width: 55,height: 55)
-                        Spacer()
-                            .frame(width: 16)
-                        Text(accaunt.nickName == nowProfile.nickName ? "Себе" : accaunt.nickName)
+            if !nowProfile.moneyAccaunts.isEmpty{
+                ForEach(accaunts){ accaunt in
+                    NavigationLink {
+                        TransferMenu(nowMonneyAccauntOfByTranseferring: nowProfile.moneyAccaunts[0] ,profileOfTranseferring: accaunt, type: .byName)
+                    } label: {
+                        HStack{
+                            accaunt.avatarImage(colorScheme: colorScheme)
+                                .frame(width: 55,height: 55)
+                            Spacer()
+                                .frame(width: 16)
+                            Text(accaunt.nickName == nowProfile.nickName ? "Себе" : accaunt.nickName)
+                        }
                     }
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(Color(.standart))
             }
-            .navigationTitle("Кому перевести?")
-            .foregroundStyle(Color(.standart))
             Spacer()
         }
         .padding(.horizontal, 16)

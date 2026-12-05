@@ -13,6 +13,7 @@ struct MainView: View {
     @State private var searchText: String = ""
     @State private var isPresentedSheetRealseCardView = false
     @State private var isPresentedSheetRealseCapitalView = false
+    
     private let cornerRadiusServiceItems: CGFloat = 20
     var body: some View {
         NavigationStack{
@@ -38,7 +39,7 @@ struct MainView: View {
                             }
                             Spacer()
                         }
-                        .frame(width: .infinity, height: 25)
+                        .frame(maxWidth: .infinity, maxHeight: 25)
                         .padding(.top, 50)
                     }
                     .padding(.bottom, 12)
@@ -56,7 +57,7 @@ struct MainView: View {
                     }
                     .padding(11)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
-                    .frame(width: .infinity, height: 35)
+                    .frame(maxWidth: .infinity, maxHeight: 35)
                     .background {
                         RoundedRectangle(cornerRadius: 9)
                             .fill(colorScheme == .light ? Color(red: 0.933, green: 0.933, blue: 0.933) : Color("ServiceItemColor"))
@@ -75,7 +76,7 @@ struct MainView: View {
                                 Text("232 ₽")
                                     .font(Font.custom("Neue Haas Unica W1G", size: 15))
                                 RoundedRectangle(cornerRadius: 4)
-                                    .frame(width: .infinity, height: 10)
+                                    .frame(maxWidth: .infinity, maxHeight: 10)
                                     .foregroundStyle(.red)
                             }
                             .foregroundStyle(colorScheme == .light ? .black : .white)
@@ -116,13 +117,13 @@ struct MainView: View {
                     }
                     .shadow(color: .black.opacity(0.15), radius: 12 , x: 0, y: 0)
                     HStack{
-                        QuickActionsButtonView(destinationView: TransferCatalogView() ,title: "Перевести по телефону", imageName: "arrowshape.turn.up.forward")
+                        TransferButtonView()
                         Spacer()
-                        QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Пополнить Black", imageName: "plus")
+                        TopUpButtonView()
                         Spacer()
-                        QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Сканировать QR-код", imageName: "qrcode.viewfinder")
+                        ScanQRButtonView()
                         Spacer()
-                        QuickActionsButtonView(destinationView: ContentUnavailableView("HUI", systemImage: "", description: Text("")),title: "Опланить айфоном", imageName: "wifi")
+                        PayIPhoneButtonView()
                     }
                     MoneyAccauntView(moneyAccaunts: nowProfile.moneyAccaunts)
                         .padding(.top, 8)
